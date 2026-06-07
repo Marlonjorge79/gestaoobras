@@ -1,0 +1,212 @@
+{
+  "entities": {
+    "ConstructionProject": {
+      "title": "Construction Project",
+      "description": "A high-end residential engineering and construction contract managed by J. Vignoli",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "address": { "type": "string" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "budget": { "type": "number" },
+        "status": { "type": "string", "enum": ["planejamento", "em_andamento", "finalizado", "pausado"] },
+        "header3dImage": { "type": "string" },
+        "importSpreadsheetName": { "type": "string" }
+      },
+      "required": ["id", "name", "address", "startDate", "endDate", "budget", "status"]
+    },
+    "ConstructionTask": {
+      "title": "Construction Task",
+      "description": "A specific construction or engineering task/activity grouped by phase",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "projectId": { "type": "string" },
+        "phase": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["afazer", "andamento", "concluido"] },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "progress": { "type": "number" },
+        "responsible": { "type": "string" },
+        "weight": { "type": "number" }
+      },
+      "required": ["id", "projectId", "phase", "name", "status", "startDate", "endDate", "progress", "responsible"]
+    },
+    "CostItem": {
+      "title": "Cost Item",
+      "description": "An expenditure or invoice recorded under a project's cash flow",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "projectId": { "type": "string" },
+        "date": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["material", "mao_de_obra", "equipamento", "documentacao", "outros"] },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["pago", "pendente"] },
+        "phase": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "required": ["id", "projectId", "date", "description", "category", "amount", "status", "phase"]
+    },
+    "PhotoEntry": {
+      "title": "Photo Entry",
+      "description": "An on-site photograph diary representing a technical phase or layout",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "projectId": { "type": "string" },
+        "date": { "type": "string" },
+        "imageSrc": { "type": "string" },
+        "tag": { "type": "string" },
+        "description": { "type": "string" },
+        "notes": { "type": "string" },
+        "weather": { "type": "string", "enum": ["sol", "chuva", "nublado"] }
+      },
+      "required": ["id", "projectId", "date", "imageSrc", "tag", "description"]
+    },
+    "BankMilestone": {
+      "title": "Bank Milestone",
+      "description": "A payment tranche milestone set by financial institutions for project funding release",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "projectId": { "type": "string" },
+        "number": { "type": "number" },
+        "name": { "type": "string" },
+        "targetProgress": { "type": "number" },
+        "releasedAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["liberado", "pendente", "em_analise"] },
+        "expectedDate": { "type": "string" },
+        "releaseDate": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "required": ["id", "projectId", "number", "name", "targetProgress", "releasedAmount", "status", "expectedDate"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "An approved construction material supplier or labor contractor",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "projectId": { "type": "string" },
+        "name": { "type": "string" },
+        "cnpj": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "category": { "type": "string" },
+        "address": { "type": "string" }
+      },
+      "required": ["id", "projectId", "name", "category"]
+    },
+    "MaterialPurchase": {
+      "title": "Material Purchase",
+      "description": "A purchase order of construction material bound to a phase and supplier",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "projectId": { "type": "string" },
+        "supplierId": { "type": "string" },
+        "date": { "type": "string" },
+        "materialName": { "type": "string" },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string" },
+        "unitPrice": { "type": "number" },
+        "totalPrice": { "type": "number" },
+        "phase": { "type": "string" },
+        "status": { "type": "string", "enum": ["planejado", "comprado", "entregue"] },
+        "notes": { "type": "string" }
+      },
+      "required": ["id", "projectId", "supplierId", "date", "materialName", "quantity", "unit", "unitPrice", "totalPrice", "phase", "status"]
+    },
+    "Investor": {
+      "title": "Investor",
+      "description": "An investor backing the project development with capital quotas",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "projectId": { "type": "string" },
+        "name": { "type": "string" },
+        "targetAmount": { "type": "number" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" }
+      },
+      "required": ["id", "projectId", "name", "targetAmount"]
+    },
+    "Contribution": {
+      "title": "Contribution",
+      "description": "A capital installment contributed by a project investor",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "projectId": { "type": "string" },
+        "investorId": { "type": "string" },
+        "date": { "type": "string" },
+        "amount": { "type": "number" },
+        "notes": { "type": "string" }
+      },
+      "required": ["id", "projectId", "investorId", "date", "amount"]
+    },
+    "DocumentFile": {
+      "title": "Document File",
+      "description": "An attached CAD blueprint, design PDF or license document",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "projectId": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "date": { "type": "string" },
+        "size": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "required": ["id", "projectId", "name", "category", "date"]
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": "ConstructionProject",
+      "description": "Master list of construction project contracts"
+    },
+    "/tasks/{taskId}": {
+      "schema": "ConstructionTask",
+      "description": "Tasks making up the chronological construction schedule"
+    },
+    "/costs/{costId}": {
+      "schema": "CostItem",
+      "description": "Expenditures, invoices, and cash flow items"
+    },
+    "/photos/{photoId}": {
+      "schema": "PhotoEntry",
+      "description": "Image database logging construction timeline"
+    },
+    "/bankMilestones/{milestoneId}": {
+      "schema": "BankMilestone",
+      "description": "Financial releases bound to construction completion"
+    },
+    "/suppliers/{supplierId}": {
+      "schema": "Supplier",
+      "description": "List of vendors and contractors"
+    },
+    "/materialPurchases/{purchaseId}": {
+      "schema": "MaterialPurchase",
+      "description": "Purchased material items log"
+    },
+    "/investors/{investorId}": {
+      "schema": "Investor",
+      "description": "Project investment backers"
+    },
+    "/contributions/{contributionId}": {
+      "schema": "Contribution",
+      "description": "Backer capital payload installments"
+    },
+    "/documents/{documentId}": {
+      "schema": "DocumentFile",
+      "description": "Uploaded CAD drawing sheets/PDF files"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Visão Empreendimentos Imobiliários",
+  "description": "Sistema integrado de gerenciamento de obras, controle de compras, cadastro de fornecedores, balanço financeiro e aportes de investidores.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

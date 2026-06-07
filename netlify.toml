@@ -1,0 +1,7 @@
+# Netlify configuration for Single Page Application routing (SPA)
+# This redirects all routes to index.html to prevent "Page Not Found" errors on page refresh.
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

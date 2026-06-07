@@ -1,0 +1,182 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isValidId(id) {
+      return id is string && id.size() <= 128;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Entity Validations
+    function isValidProject(data) {
+      return data.id is string && data.id.size() <= 100
+        && data.name is string && data.name.size() <= 200
+        && data.address is string && data.address.size() <= 300
+        && data.startDate is string && data.startDate.size() <= 15
+        && data.endDate is string && data.endDate.size() <= 15
+        && data.budget is number && data.budget >= 0
+        && data.status is string;
+    }
+
+    function isValidTask(data) {
+      return data.id is string && data.id.size() <= 100
+        && data.projectId is string && data.projectId.size() <= 100
+        && data.phase is string && data.phase.size() <= 100
+        && data.name is string && data.name.size() <= 200
+        && data.status is string
+        && data.startDate is string && data.startDate.size() <= 15
+        && data.endDate is string && data.endDate.size() <= 15
+        && data.progress is number && data.progress >= 0 && data.progress <= 100
+        && data.responsible is string && data.responsible.size() <= 100;
+    }
+
+    function isValidCost(data) {
+      return data.id is string && data.id.size() <= 100
+        && data.projectId is string && data.projectId.size() <= 100
+        && data.date is string && data.date.size() <= 15
+        && data.description is string && data.description.size() <= 305
+        && data.category is string
+        && data.amount is number && data.amount >= 0
+        && data.status is string
+        && data.phase is string && data.phase.size() <= 100;
+    }
+
+    function isValidPhoto(data) {
+      return data.id is string && data.id.size() <= 100
+        && data.projectId is string && data.projectId.size() <= 100
+        && data.date is string && data.date.size() <= 15
+        && data.imageSrc is string && data.imageSrc.size() <= 10000000 // support large base64 or CDN strings
+        && data.tag is string && data.tag.size() <= 100
+        && data.description is string && data.description.size() <= 500;
+    }
+
+    function isValidBankMilestone(data) {
+      return data.id is string && data.id.size() <= 100
+        && data.projectId is string && data.projectId.size() <= 100
+        && data.number is number
+        && data.name is string && data.name.size() <= 200
+        && data.targetProgress is number
+        && data.releasedAmount is number
+        && data.status is string
+        && data.expectedDate is string && data.expectedDate.size() <= 15;
+    }
+
+    function isValidSupplier(data) {
+      return data.id is string && data.id.size() <= 100
+        && data.projectId is string && data.projectId.size() <= 100
+        && data.name is string && data.name.size() <= 200
+        && data.category is string && data.category.size() <= 150;
+    }
+
+    function isValidMaterialPurchase(data) {
+      return data.id is string && data.id.size() <= 100
+        && data.projectId is string && data.projectId.size() <= 100
+        && data.supplierId is string && data.supplierId.size() <= 100
+        && data.date is string && data.date.size() <= 15
+        && data.materialName is string && data.materialName.size() <= 200
+        && data.quantity is number
+        && data.unit is string
+        && data.unitPrice is number
+        && data.totalPrice is number
+        && data.phase is string && data.phase.size() <= 100
+        && data.status is string;
+    }
+
+    function isValidInvestor(data) {
+      return data.id is string && data.id.size() <= 100
+        && data.projectId is string && data.projectId.size() <= 100
+        && data.name is string && data.name.size() <= 200
+        && data.targetAmount is number;
+    }
+
+    function isValidContribution(data) {
+      return data.id is string && data.id.size() <= 100
+        && data.projectId is string && data.projectId.size() <= 100
+        && data.investorId is string && data.investorId.size() <= 100
+        && data.date is string && data.date.size() <= 15
+        && data.amount is number;
+    }
+
+    function isValidDocument(data) {
+      return data.id is string && data.id.size() <= 100
+        && data.projectId is string && data.projectId.size() <= 100
+        && data.name is string && data.name.size() <= 200
+        && data.category is string && data.category.size() <= 100
+        && data.date is string && data.date.size() <= 15;
+    }
+
+    // Collection Matches
+    match /projects/{projectId} {
+      allow read: if true;
+      allow create, update: if isValidId(projectId) && isValidProject(incoming());
+      allow delete: if true;
+    }
+
+    match /tasks/{taskId} {
+      allow read: if true;
+      allow create, update: if isValidId(taskId) && isValidTask(incoming());
+      allow delete: if true;
+    }
+
+    match /costs/{costId} {
+      allow read: if true;
+      allow create, update: if isValidId(costId) && isValidCost(incoming());
+      allow delete: if true;
+    }
+
+    match /photos/{photoId} {
+      allow read: if true;
+      allow create, update: if isValidId(photoId) && isValidPhoto(incoming());
+      allow delete: if true;
+    }
+
+    match /bankMilestones/{milestoneId} {
+      allow read: if true;
+      allow create, update: if isValidId(milestoneId) && isValidBankMilestone(incoming());
+      allow delete: if true;
+    }
+
+    match /suppliers/{supplierId} {
+      allow read: if true;
+      allow create, update: if isValidId(supplierId) && isValidSupplier(incoming());
+      allow delete: if true;
+    }
+
+    match /materialPurchases/{purchaseId} {
+      allow read: if true;
+      allow create, update: if isValidId(purchaseId) && isValidMaterialPurchase(incoming());
+      allow delete: if true;
+    }
+
+    match /investors/{investorId} {
+      allow read: if true;
+      allow create, update: if isValidId(investorId) && isValidInvestor(incoming());
+      allow delete: if true;
+    }
+
+    match /contributions/{contributionId} {
+      allow read: if true;
+      allow create, update: if isValidId(contributionId) && isValidContribution(incoming());
+      allow delete: if true;
+    }
+
+    match /documents/{documentId} {
+      allow read: if true;
+      allow create, update: if isValidId(documentId) && isValidDocument(incoming());
+      allow delete: if true;
+    }
+  }
+}
